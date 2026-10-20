@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مَدار — أبراج سكنية في الرياض</title>
+<meta name="description" content="مدار: برج سكني من ٤٢ طابقاً في حي الملقا بالرياض. نموذج تصميم من سرمدكس.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600&family=Reem+Kufi:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+	--night: #15142A;
+	--dusk: #2A2342;
+	--clay: #B8794B;
+	--sand: #E9D8BC;
+	--lamp: #F4C27A;
+	--cream: #F6EEE1;
+	--ink: #2A2220;
+	--kufi: 'Reem Kufi', sans-serif;
+	--body: 'IBM Plex Sans Arabic', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--night); color: var(--cream); line-height: 1.75; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+
+/* Najdi crenellation: the stepped-triangle parapet of Riyadh's mud-brick houses. */
+.parapet { height: 22px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 22 L11 0 L22 22 L33 0 L44 22Z'/%3E%3C/svg%3E") repeat-x bottom / 44px 22px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 22 L11 0 L22 22 L33 0 L44 22Z'/%3E%3C/svg%3E") repeat-x bottom / 44px 22px; }
+
+header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px, 5vw, 72px); transition: background .4s, padding .4s; }
+header.solid { background: rgba(21,20,42,.86); backdrop-filter: blur(12px); padding-block: 14px; }
+.logo { font-family: var(--kufi); font-weight: 700; font-size: 34px; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+.logo svg { width: 26px; height: 26px; }
+nav { display: flex; gap: 36px; font-size: 16px; opacity: .85; }
+nav a:hover { color: var(--lamp); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 2px; border: 0; background: var(--lamp); color: var(--night); font-weight: 600; font-size: 16px; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); background: #FFD597; }
+.btn.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(246,238,225,.4); }
+
+/* Hero: pinned while the sky turns from dusk to night. */
+.hero { position: relative; height: 100vh; min-height: 680px; overflow: hidden; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-inner { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; padding: 0 clamp(20px, 6vw, 96px); gap: 40px; }
+.hero h1 { font-family: var(--kufi); font-weight: 500; font-size: clamp(54px, 7.4vw, 118px); line-height: 1.12; letter-spacing: -.01em; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .12em; }
+.hero h1 .line span { display: inline-block; }
+.hero p { max-width: 30em; margin-top: 26px; font-size: 19px; font-weight: 300; color: rgba(246,238,225,.78); }
+.hero .ctas { display: flex; gap: 14px; margin-top: 38px; flex-wrap: wrap; }
+.tower-wrap { position: relative; height: 92vh; align-self: end; display: flex; justify-content: center; }
+.tower-wrap svg { height: 100%; width: auto; overflow: visible; }
+.clock { position: absolute; bottom: 36px; right: clamp(20px, 6vw, 96px); z-index: 3; display: flex; align-items: baseline; gap: 14px; font-size: 14px; color: rgba(246,238,225,.65); }
+.clock b { font-family: var(--kufi); font-weight: 500; font-size: 30px; color: var(--lamp); font-variant-numeric: tabular-nums; }
+
+.win { fill: #3B3550; transition: fill .5s; }
+.win.on { fill: var(--lamp); }
+.floor-body { fill: url(#facade); }
+
+/* Floor picker */
+.picker { background: var(--sand); color: var(--ink); position: relative; padding: 130px clamp(20px, 6vw, 96px) 120px; }
+.picker > .parapet { position: absolute; top: -21px; inset-inline: 0; color: var(--sand); }
+.section-title { font-family: var(--kufi); font-weight: 500; font-size: clamp(38px, 4.6vw, 68px); line-height: 1.2; max-width: 14em; }
+.lede { font-size: 18px; max-width: 34em; margin-top: 16px; opacity: .78; }
+.picker-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(30px, 6vw, 90px); margin-top: 64px; align-items: start; }
+.mini-tower { width: 100%; height: auto; cursor: pointer; }
+.mini-tower .zone { fill: transparent; transition: fill .3s; }
+.mini-tower .zone:hover { fill: rgba(184,121,75,.18); }
+.mini-tower .zone.active { fill: rgba(184,121,75,.32); }
+.tiers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.tier { padding: 10px 18px; border: 1px solid rgba(42,34,32,.25); background: transparent; border-radius: 999px; font-size: 15px; color: var(--ink); transition: all .25s; }
+.tier[aria-pressed="true"] { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.unit { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; }
+.unit h3 { font-family: var(--kufi); font-weight: 500; font-size: 44px; line-height: 1.2; }
+.unit .floors { font-size: 15px; color: var(--clay); font-weight: 600; margin-bottom: 6px; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 34px; margin: 26px 0 30px; }
+.facts dt { font-size: 14px; opacity: .6; }
+.facts dd { font-family: var(--kufi); font-size: 28px; }
+.plan { width: 100%; height: auto; background: var(--cream); border-radius: 4px; }
+.plan .wall { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: square; }
+.plan .room-label { font-family: var(--body); font-size: 13px; fill: var(--ink); opacity: .7; }
+.plan .room-area { font-family: var(--kufi); font-size: 15px; fill: var(--clay); }
+.plan .view { fill: rgba(244,194,122,.35); }
+
+/* Location */
+.where { padding: 130px clamp(20px, 6vw, 96px); display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; background: var(--dusk); position: relative; }
+.where > .parapet { position: absolute; top: -21px; inset-inline: 0; color: var(--dusk); }
+.times { list-style: none; margin-top: 40px; }
+.times li { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0; border-bottom: 1px solid rgba(246,238,225,.14); font-size: 18px; }
+.times b { font-family: var(--kufi); font-weight: 500; font-size: 30px; color: var(--lamp); }
+.times small { font-size: 14px; opacity: .6; margin-inline-start: 6px; }
+.map { width: 100%; height: auto; }
+.map .road { fill: none; stroke: rgba(246,238,225,.12); stroke-width: 10; stroke-linecap: round; }
+.map .route { fill: none; stroke: var(--lamp); stroke-width: 3; stroke-dasharray: 6 8; }
+.map text { font-family: var(--body); font-size: 15px; fill: var(--cream); }
+
+/* Booking */
+.book { background: var(--clay); color: var(--night); padding: 130px clamp(20px, 6vw, 96px); position: relative; }
+.book > .parapet { position: absolute; top: -21px; inset-inline: 0; color: var(--clay); }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+.book .section-title { color: var(--night); }
+form { display: grid; gap: 22px; }
+label { display: grid; gap: 8px; font-size: 15px; font-weight: 600; }
+input { font: inherit; font-size: 18px; padding: 14px 16px; border: 0; border-bottom: 2px solid rgba(21,20,42,.45); background: rgba(246,238,225,.25); color: var(--night); border-radius: 2px 2px 0 0; }
+input:focus { outline: none; border-bottom-color: var(--night); background: rgba(246,238,225,.45); }
+fieldset { border: 0; display: grid; gap: 10px; }
+legend { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label { display: block; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(21,20,42,.4); font-weight: 400; cursor: pointer; transition: all .2s; }
+.chips input:checked + label { background: var(--night); color: var(--sand); border-color: var(--night); }
+.chips input:focus-visible + label { outline: 2px solid var(--night); outline-offset: 2px; }
+.book .btn { background: var(--night); color: var(--sand); justify-self: start; padding: 18px 36px; font-size: 17px; }
+.confirm { display: none; padding: 34px; background: var(--night); color: var(--cream); border-radius: 4px; }
+.confirm.show { display: block; }
+.confirm h3 { font-family: var(--kufi); font-weight: 500; font-size: 34px; color: var(--lamp); }
+.confirm p { margin-top: 10px; opacity: .85; }
+.err { color: #5A0F0F; font-size: 14px; min-height: 1.4em; }
+
+footer { padding: 46px clamp(20px, 6vw, 96px); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; color: rgba(246,238,225,.6); }
+footer a { color: var(--lamp); }
+
+@media (max-width: 900px) {
+	nav { display: none; }
+	.hero { height: auto; min-height: 100svh; }
+	.hero-inner { grid-template-columns: 1fr; padding-top: 110px; gap: 0; }
+	.tower-wrap { height: 54vh; order: -1; }
+	.hero p { font-size: 17px; }
+	.clock { position: static; padding: 30px 20px 40px; }
+	.picker-grid, .unit, .where, .book-grid { grid-template-columns: 1fr; }
+	.mini-tower { max-width: 180px; margin-inline: auto; display: block; }
+	.facts { grid-template-columns: repeat(3, 1fr); gap: 6px 18px; }
+	.facts dd { font-size: 22px; }
+	header .btn { padding: 10px 18px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header id="top">
+	<a class="logo" href="#top" aria-label="مدار">
+		<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1 L25 25 H1 Z" fill="none" stroke="#F4C27A" stroke-width="2"/><path d="M13 10 L19 22 H7 Z" fill="#F4C27A"/></svg>
+		مَدار
+	</a>
+	<nav aria-label="الأقسام">
+		<a href="#floors">الوحدات</a>
+		<a href="#where">الموقع</a>
+		<a href="#book">المعاينة</a>
+	</nav>
+	<a class="btn" href="#book">احجز معاينة</a>
+</header>
+
+<main>
+<section class="hero" id="hero">
+	<svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+		<defs>
+			<linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+				<stop id="s0" offset="0" stop-color="#2A2342"/>
+				<stop id="s1" offset=".55" stop-color="#8A4E4A"/>
+				<stop id="s2" offset="1" stop-color="#E7A160"/>
+			</linearGradient>
+			<radialGradient id="sunGlow"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".35" stop-color="#F4A867" stop-opacity=".7"/><stop offset="1" stop-color="#F4A867" stop-opacity="0"/></radialGradient>
+		</defs>
+		<rect width="1440" height="900" fill="url(#skyGrad)"/>
+		<g id="stars"></g>
+		<circle id="sun" cx="380" cy="560" r="160" fill="url(#sunGlow)"/>
+		<path id="skyline" fill="#1A1630" d="M0 900 V760 h60 v-40 h40 v60 h70 v-90 h30 v-30 h20 v120 h90 v-70 h60 v110 h80 v-150 h24 v-40 h12 v40 h24 v150 h100 v-60 h70 v80 h60 v-120 h50 v100 h90 v-50 h80 v70 h70 v-110 h40 v110 h80 v-60 h90 v90 h100 V900Z"/>
+	</svg>
+	<div class="hero-inner">
+		<div>
+			<h1><span class="line"><span>بيتٌ على</span></span><span class="line"><span>أفق الرياض</span></span></h1>
+			<p>برج من ٤٢ طابقاً في حي الملقا. كل وحدة تطل على المدينة، وكل نافذة تلتقط الغروب.</p>
+			<div class="ctas">
+				<a class="btn" href="#floors">اختر طابقك</a>
+				<a class="btn ghost" href="#where">شاهد الموقع</a>
+			</div>
+		</div>
+		<div class="tower-wrap"><svg id="tower" viewBox="0 0 400 800" role="img" aria-label="رسم برج مدار"></svg></div>
+	</div>
+	<div class="clock" aria-hidden="true"><span>المشهد من الطابق ٤٢</span><b id="clock">١٧:٤٥</b></div>
+</section>
+
+<section class="picker" id="floors">
+	<div class="parapet"></div>
+	<h2 class="section-title">اختر الارتفاع الذي يناسب يومك</h2>
+	<p class="lede">أربع فئات من الوحدات، من الشقق العائلية قرب الحدائق إلى البنتهاوس فوق كل شيء. اضغط على البرج أو اختر فئة.</p>
+	<div class="picker-grid">
+		<svg class="mini-tower" id="mini" viewBox="0 0 400 800" role="group" aria-label="طوابق البرج"></svg>
+		<div>
+			<div class="tiers" role="group" aria-label="فئات الوحدات" id="tiers"></div>
+			<div class="unit" aria-live="polite">
+				<div>
+					<div class="floors" id="u-floors"></div>
+					<h3 id="u-name"></h3>
+					<dl class="facts">
+						<div><dt>المساحة</dt><dd id="u-area"></dd></div>
+						<div><dt>الغرف</dt><dd id="u-rooms"></dd></div>
+						<div><dt>يبدأ من</dt><dd id="u-price"></dd></div>
+					</dl>
+					<a class="btn" href="#book" style="background:var(--ink);color:var(--sand)">احجز معاينة لهذه الوحدة</a>
+				</div>
+				<svg class="plan" id="plan" viewBox="0 0 520 380" role="img" aria-label="مخطط الوحدة"></svg>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="where" id="where">
+	<div class="parapet"></div>
+	<div>
+		<h2 class="section-title">في قلب الشمال، قريب من كل مكان</h2>
+		<ul class="times">
+			<li>مطار الملك خالد الدولي <span><b>١٤</b><small>دقيقة</small></span></li>
+			<li>طريق الملك سلمان <span><b>٤</b><small>دقائق</small></span></li>
+			<li>مركز الملك عبدالله المالي <span><b>١٨</b><small>دقيقة</small></span></li>
+			<li>بوليفارد الرياض <span><b>٢٢</b><small>دقيقة</small></span></li>
+		</ul>
+	</div>
+	<svg class="map" viewBox="0 0 640 480" aria-hidden="true">
+		<path class="road" d="M20 120 H620"/>
+		<path class="road" d="M320 20 V460"/>
+		<path class="road" d="M40 420 L600 60"/>
+		<path class="road" d="M80 300 C200 260 420 330 600 280"/>
+		<path class="route" d="M320 250 L320 120 L560 120"/>
+		<path class="route" d="M320 250 C380 270 470 300 580 284"/>
+		<path class="route" d="M320 250 L140 362"/>
+		<circle cx="320" cy="250" r="14" fill="#F4C27A"/>
+		<circle cx="320" cy="250" r="30" fill="none" stroke="#F4C27A" stroke-opacity=".4"><animate attributeName="r" values="16;44" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0" dur="2.4s" repeatCount="indefinite"/></circle>
+		<text x="306" y="222" text-anchor="end">مدار</text>
+		<circle cx="560" cy="120" r="7" fill="#F6EEE1"/><text x="550" y="100">المطار</text>
+		<circle cx="580" cy="284" r="7" fill="#F6EEE1"/><text x="590" y="320" text-anchor="end">المركز المالي</text>
+		<circle cx="140" cy="362" r="7" fill="#F6EEE1"/><text x="200" y="398" text-anchor="end">البوليفارد</text>
+	</svg>
+</section>
+
+<section class="book" id="book">
+	<div class="parapet"></div>
+	<div class="book-grid">
+		<div>
+			<h2 class="section-title">شاهد وحدتك قبل أن تُبنى</h2>
+			<p class="lede">جولة خاصة في صالة العرض بالملقا، مع نموذج مصغّر للبرج ومستشار يجيب عن كل أسئلتك. تستغرق الجولة ٤٥ دقيقة.</p>
+		</div>
+		<div>
+			<form id="form" novalidate>
+				<label>الاسم<input name="name" autocomplete="name" required></label>
+				<label>رقم الجوال<input name="phone" inputmode="tel" autocomplete="tel" placeholder="05x xxx xxxx" required dir="ltr" style="text-align:right"></label>
+				<fieldset>
+					<legend>اليوم</legend>
+					<div class="chips" id="days"></div>
+				</fieldset>
+				<fieldset>
+					<legend>الوقت</legend>
+					<div class="chips">
+						<input type="radio" name="time" id="t1" value="٤:٠٠ م" checked><label for="t1">٤:٠٠ م</label>
+						<input type="radio" name="time" id="t2" value="٦:٠٠ م"><label for="t2">٦:٠٠ م</label>
+						<input type="radio" name="time" id="t3" value="٨:٠٠ م"><label for="t3">٨:٠٠ م</label>
+					</div>
+				</fieldset>
+				<p class="err" id="err" role="alert"></p>
+				<button class="btn" type="submit">احجز المعاينة</button>
+			</form>
+			<div class="confirm" id="confirm" role="status">
+				<h3>تم حجز المعاينة</h3>
+				<p id="confirm-text"></p>
+			</div>
+		</div>
+	</div>
+</section>
+</main>
+
+<footer>
+	<span>مَدار علامة افتراضية، صُمّمت كنموذج لعرض أعمالنا.</span>
+	<span>تصميم وتطوير <a href="https://sarmadax.com">سرمدكس</a></span>
+</footer>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ar = (n) => n.toLocaleString('ar-EG', {useGrouping: false});
+const el = (tag, attrs, parent) => {
+	const e = document.createElementNS(NS, tag);
+	for (const k in attrs) e.setAttribute(k, attrs[k]);
+	if (parent) parent.appendChild(e);
+	return e;
+};
+// Seeded random so the lit-window pattern is the same on every visit.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+const FLOORS = 42, FH = 13.5, BASE = 760;
+// Tower massing: full width to floor 35, setback for the sky suites, narrower crown.
+const widthAt = (i) => (i < 35 ? 150 : i < 41 ? 124 : 96);
+
+function buildTower(svg, {windows = true} = {}) {
+	const defs = el('defs', {}, svg);
+	const g = el('linearGradient', {id: svg.id + 'facade', x1: 0, x2: 1}, defs);
+	[['0', '#3A3352'], ['.5', '#4B4262'], ['.52', '#2C2742'], ['1', '#221E36']].forEach(([o, c]) => el('stop', {offset: o, 'stop-color': c}, g));
+	const floors = [];
+	for (let i = 0; i < FLOORS; i++) {
+		const w = widthAt(i), x = 200 - w / 2, y = BASE - (i + 1) * FH;
+		const fl = el('g', {class: 'fl', 'data-floor': i + 1}, svg);
+		el('rect', {x, y, width: w, height: FH - 1.5, fill: `url(#${svg.id}facade)`}, fl);
+		el('rect', {x, y: y + FH - 1.5, width: w, height: 1.5, fill: '#B8794B', opacity: .55}, fl);
+		if (windows) {
+			const n = Math.round(w / 15);
+			for (let j = 0; j < n; j++) el('rect', {class: 'win', x: x + 4 + j * (w - 8) / n, y: y + 3, width: (w - 8) / n - 3, height: FH - 7, 'data-r': rnd().toFixed(3)}, fl);
+		}
+		floors.push(fl);
+	}
+	// Crown: a Najdi-stepped parapet capping the tower.
+	const top = BASE - FLOORS * FH;
+	const crown = el('g', {class: 'crown'}, svg);
+	for (let k = 0; k < 6; k++) el('path', {d: `M${152 + k * 16} ${top} l8 -14 l8 14 z`, fill: '#B8794B'}, crown);
+	el('rect', {x: 198, y: top - 70, width: 4, height: 56, fill: '#B8794B'}, crown);
+	el('rect', {x: 40, y: BASE, width: 320, height: 6, fill: '#B8794B', opacity: .6}, svg);
+	return {floors, crown};
+}
+
+/* ---------- Hero ---------- */
+const tower = buildTower(document.getElementById('tower'));
+const stars = document.getElementById('stars');
+for (let i = 0; i < 70; i++) el('circle', {cx: rnd() * 1440, cy: rnd() * 480, r: rnd() * 1.6 + .4, fill: '#fff', opacity: 0, 'data-o': (rnd() * .8 + .2).toFixed(2)}, stars);
+const wins = [...document.querySelectorAll('#tower .win')];
+const clock = document.getElementById('clock');
+
+function setNight(p) {
+	wins.forEach((w) => w.classList.toggle('on', +w.dataset.r < p * .82));
+	const mins = 17 * 60 + 45 + Math.round(p * 195);
+	clock.textContent = ar(Math.floor(mins / 60)) + ':' + ar(mins % 60).padStart(2, '٠');
+}
+
+gsap.registerPlugin(ScrollTrigger);
+if (reduce) {
+	setNight(1);
+	document.getElementById('s0').setAttribute('stop-color', '#0E0D20');
+	document.getElementById('s1').setAttribute('stop-color', '#1F1A3A');
+	document.getElementById('s2').setAttribute('stop-color', '#3A2B4A');
+	stars.querySelectorAll('circle').forEach((s) => s.setAttribute('opacity', s.dataset.o));
+} else {
+	// Page-load: the tower is built floor by floor, then the headline rises.
+	const intro = gsap.timeline();
+	intro.from(tower.floors, {opacity: 0, y: 16, duration: .45, stagger: .028, ease: 'power3.out'})
+		.from('.crown path, .crown rect', {opacity: 0, y: 10, stagger: .05, duration: .4}, '-=.2')
+		.from('.hero h1 .line span', {yPercent: 110, duration: 1, stagger: .12, ease: 'expo.out'}, .5)
+		.from('.hero p, .hero .ctas', {opacity: 0, y: 24, duration: .9, stagger: .1, ease: 'expo.out'}, 1)
+		.from('.clock', {opacity: 0, duration: .8}, 1.3);
+
+	// Scrolling turns dusk into night: sun sets, stars come out, windows light up.
+	const night = gsap.timeline({scrollTrigger: {trigger: '#hero', start: 'top top', end: '+=120%', scrub: .6, pin: matchMedia('(min-width: 901px)').matches, onUpdate: (s) => setNight(s.progress)}});
+	night.to('#s0', {attr: {'stop-color': '#0E0D20'}}, 0)
+		.to('#s1', {attr: {'stop-color': '#1F1A3A'}}, 0)
+		.to('#s2', {attr: {'stop-color': '#3A2B4A'}}, 0)
+		.to('#sun', {attr: {cy: 980}, opacity: .2}, 0)
+		.to('#stars circle', {attr: {opacity: (i, t) => t.dataset.o}, stagger: .004}, .2)
+		.to('.hero-inner > div:first-child', {opacity: .25, y: -40}, .5);
+	setNight(0);
+}
+addEventListener('scroll', () => document.getElementById('top').classList.toggle('solid', scrollY > 40), {passive: true});
+
+/* ---------- Floor picker ---------- */
+const TIERS = [
+	{id: 'family', label: 'شقق عائلية', range: [1, 15], name: 'شقة الحديقة', area: 165, rooms: 3, price: '١٫٤ مليون',
+		rooms_: [[20, 20, 240, 170, 'المعيشة', 48], [260, 20, 240, 120, 'غرفة رئيسية', 26], [260, 140, 120, 120, 'غرفة', 16], [380, 140, 120, 120, 'غرفة', 16], [20, 190, 240, 170, 'المطبخ والطعام', 32], [260, 260, 240, 100, 'خدمات', 14]]},
+	{id: 'view', label: 'شقق بإطلالة', range: [16, 35], name: 'شقة الأفق', area: 210, rooms: 3, price: '١٫٩ مليون',
+		rooms_: [[20, 20, 300, 200, 'المعيشة المفتوحة', 64], [320, 20, 180, 150, 'غرفة رئيسية', 30], [320, 170, 180, 110, 'غرفة', 18], [20, 220, 150, 140, 'المطبخ', 18], [170, 220, 150, 140, 'غرفة', 18], [320, 280, 180, 80, 'خدمات', 12]]},
+	{id: 'sky', label: 'أجنحة السماء', range: [36, 41], name: 'جناح السماء', area: 320, rooms: 4, price: '٣٫٢ مليون',
+		rooms_: [[20, 20, 330, 210, 'صالة بإطلالة ٢٧٠°', 82], [350, 20, 150, 170, 'جناح رئيسي', 42], [350, 190, 150, 170, 'غرفة', 22], [20, 230, 110, 130, 'غرفة', 20], [130, 230, 110, 130, 'غرفة', 20], [240, 230, 110, 130, 'المطبخ', 24]]},
+	{id: 'ph', label: 'البنتهاوس', range: [42, 42], name: 'البنتهاوس', area: 540, rooms: 5, price: 'عند الطلب',
+		rooms_: [[20, 20, 300, 230, 'المجلس', 96], [320, 20, 180, 140, 'جناح رئيسي', 58], [320, 160, 180, 100, 'غرفة', 26], [20, 250, 160, 110, 'المسبح الخاص', 40], [180, 250, 140, 110, 'المطبخ', 30], [320, 260, 180, 100, 'غرفة', 26]]},
+];
+const mini = document.getElementById('mini');
+buildTower(mini, {windows: false});
+const zones = TIERS.map((t) => {
+	const y0 = BASE - t.range[1] * FH, y1 = BASE - (t.range[0] - 1) * FH;
+	const z = el('rect', {class: 'zone', x: 30, y: y0, width: 340, height: y1 - y0, tabindex: 0, role: 'button', 'aria-label': t.label}, mini);
+	z.addEventListener('click', () => pick(t.id));
+	z.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick(t.id)));
+	return z;
+});
+const tiersEl = document.getElementById('tiers');
+const buttons = TIERS.map((t) => {
+	const b = document.createElement('button');
+	b.className = 'tier'; b.textContent = t.label; b.type = 'button';
+	b.addEventListener('click', () => pick(t.id));
+	tiersEl.appendChild(b);
+	return b;
+});
+const plan = document.getElementById('plan');
+
+function pick(id) {
+	const i = TIERS.findIndex((t) => t.id === id), t = TIERS[i];
+	buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+	zones.forEach((z, k) => z.classList.toggle('active', k === i));
+	document.getElementById('u-floors').textContent = t.range[0] === t.range[1] ? `الطابق ${ar(t.range[0])}` : `الطوابق ${ar(t.range[0])}–${ar(t.range[1])}`;
+	document.getElementById('u-name').textContent = t.name;
+	document.getElementById('u-area').textContent = `${ar(t.area)} م²`;
+	document.getElementById('u-rooms').textContent = ar(t.rooms);
+	document.getElementById('u-price').textContent = t.price;
+	// Redraw the plan: windowed facade first, then each wall traced in.
+	plan.innerHTML = '';
+	el('rect', {class: 'view', x: 14, y: 8, width: 492, height: 8}, plan);
+	t.rooms_.forEach(([x, y, w, h, name, area]) => {
+		const r = el('rect', {class: 'wall', x, y, width: w, height: h}, plan);
+		const len = 2 * (w + h);
+		r.style.strokeDasharray = len; r.style.strokeDashoffset = reduce ? 0 : len;
+		const l = el('text', {class: 'room-label', x: x + w / 2, y: y + h / 2 - 4, 'text-anchor': 'middle'}, plan); l.textContent = name;
+		const a = el('text', {class: 'room-area', x: x + w / 2, y: y + h / 2 + 18, 'text-anchor': 'middle'}, plan); a.textContent = `${ar(area)} م²`;
+	});
+	if (!reduce) {
+		gsap.to(plan.querySelectorAll('.wall'), {strokeDashoffset: 0, duration: .9, stagger: .07, ease: 'power2.inOut'});
+		gsap.from(plan.querySelectorAll('text'), {opacity: 0, duration: .5, stagger: .04, delay: .4});
+		gsap.from('.unit > div:first-child > *', {opacity: 0, x: -14, duration: .5, stagger: .05, ease: 'power2.out'});
+	}
+}
+pick('view');
+
+if (!reduce) {
+	gsap.from('#where .route', {scrollTrigger: {trigger: '#where', start: 'top 70%'}, strokeDashoffset: 400, opacity: 0, duration: 1.4, stagger: .2, ease: 'power2.out'});
+}
+
+/* ---------- Booking ---------- */
+const days = document.getElementById('days');
+const names = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+for (let d = 1, n = 0; n < 5; d++) {
+	const dt = new Date(Date.now() + d * 864e5);
+	if (dt.getDay() === 5) continue; // showroom closed Fridays
+	const id = 'd' + n, label = `${names[dt.getDay()]} ${ar(dt.getDate())}`;
+	days.insertAdjacentHTML('beforeend', `<input type="radio" name="day" id="${id}" value="${label}" ${n ? '' : 'checked'}><label for="${id}">${label}</label>`);
+	n++;
+}
+document.getElementById('form').addEventListener('submit', (e) => {
+	e.preventDefault();
+	const f = new FormData(e.target), err = document.getElementById('err');
+	const phone = (f.get('phone') || '').replace(/\s/g, '');
+	if (!f.get('name').trim()) return (err.textContent = 'اكتب اسمك لنعرف من نستقبل.');
+	if (!/^(05|\+9665)\d{8}$/.test(phone)) return (err.textContent = 'رقم الجوال يبدأ بـ 05 ويتكوّن من ١٠ أرقام.');
+	err.textContent = '';
+	e.target.style.display = 'none';
+	document.getElementById('confirm-text').textContent = `بانتظارك يا ${f.get('name').trim()} يوم ${f.get('day')} الساعة ${f.get('time')} في صالة العرض بحي الملقا. سنرسل الموقع على جوالك.`;
+	const c = document.getElementById('confirm'); c.classList.add('show');
+	if (!reduce) gsap.from(c, {opacity: 0, y: 20, duration: .6, ease: 'expo.out'});
+});
+</script>
+</body>
+</html>
